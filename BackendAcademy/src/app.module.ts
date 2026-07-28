@@ -5,6 +5,15 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserProfileModule } from './users/user-profile.module';
 import { UsersModule } from './users/users.module';
+import { LoggerService } from './logging/logger.service';
+import { RedisService } from './redis/redis.service';
+import { MetricsService } from './monitoring/metrics.service';
+import { MonitoringService } from './monitoring/monitoring.service';
+import { JobsService } from './jobs/jobs.service';
+import { TasksService } from './tasks/tasks.service';
+import { NotificationsService } from './notifications/notifications.service';
+import { SecurityService } from './security/security.service';
+import { ReportsService } from './reports/reports.service';
 
 @Module({
   imports: [
@@ -17,6 +26,15 @@ import { UsersModule } from './users/users.module';
   ],
   providers: [
     AppService,
+    LoggerService,
+    RedisService,
+    MetricsService,
+    MonitoringService,
+    JobsService,
+    TasksService,
+    NotificationsService,
+    SecurityService,
+    ReportsService,
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
