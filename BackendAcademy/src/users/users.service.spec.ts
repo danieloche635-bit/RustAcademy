@@ -30,4 +30,23 @@ describe('UsersService', () => {
   it('findOne() throws NotFoundException for unknown id', () => {
     expect(() => service.findOne(999)).toThrow(NotFoundException);
   });
+
+  it('create() then findOne() returns the created user', () => {
+    const created = service.create({ name: 'Bob', email: 'bob@test.com', password: 'pass1234' });
+    const found = service.findOne(created.id);
+    expect(found).toMatchObject({ name: 'Bob', email: 'bob@test.com' });
+  });
+
+  it('update() modifies an existing user', () => {
+    const created = service.create({ name: 'Charlie', email: 'charlie@test.com', password: 'pass1234' });
+    const updated = service.update(created.id, { name: 'Charlie Updated' });
+    expect(updated.name).toBe('Charlie Updated');
+  });
+
+  it('remove() deletes a user', () => {
+    const created = service.create({ name: 'Dave', email: 'dave@test.com', password: 'pass1234' });
+    const result = service.remove(created.id);
+    expect(result).toEqual({ deleted: created.id });
+    expect(() => service.findOne(created.id)).toThrow(NotFoundException);
+  });
 });
